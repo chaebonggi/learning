@@ -79,11 +79,12 @@ $(function () {
         }
     }
 
-    /* 2. Best Shorts / 스타트업 Shorts 스와이퍼 (PC 3개 고정 / 1024px 이하 5개 슬라이드) */
-    var shortsSwiper = null;
-    if ($('.og_shorts_swiper').length) {
-        shortsSwiper = new Swiper('.og_shorts_swiper', {
-            slidesPerView: 3,
+    /* 2026.12.01 쇼츠 추가 부분 스크립트 수정 */
+    var shortsSwipers = [];
+    $('.og_shorts_swiper').each(function () {
+        var isFull5 = $(this).hasClass('is_full_5');
+        var sw = new Swiper(this, {
+            slidesPerView: isFull5 ? 5 : 3,
             spaceBetween: 16,
             watchOverflow: true,
             freeMode: false,
@@ -105,13 +106,17 @@ $(function () {
                 }
             }
         });
+        shortsSwipers.push(sw);
+    });
 
+    if (shortsSwipers.length > 0) {
         $(window).on('resize', function () {
-            if (!shortsSwiper) return;
-            shortsSwiper.update();
-            if (window.innerWidth > 1024) {
-                shortsSwiper.slideTo(0, 0);
-            }
+            $.each(shortsSwipers, function (_, sw) {
+                sw.update();
+                if (window.innerWidth > 1024) {
+                    sw.slideTo(0, 0);
+                }
+            });
         });
     }
 
