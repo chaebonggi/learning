@@ -79,7 +79,7 @@ $(function () {
         }
     }
 
-    /* 2026.12.01 쇼츠 추가 부분 스크립트 수정 */
+    /* 2026.12.07 쇼츠 추가 부분 스크립트 수정 */
     var shortsSwipers = [];
     $('.og_shorts_swiper').each(function () {
         var isFull5 = $(this).hasClass('is_full_5');
